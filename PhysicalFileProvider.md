@@ -31,3 +31,7 @@ Implemented by [PhysicalDirectoryContents](https://github.com/aspnet/FileSystem/
 #### IFileInfo
 
 Implemented by [PhysicalFileInfo](https://github.com/aspnet/FileSystem/blob/master/src/FS.Physical/PhysicalFileInfo.cs), it represents a directory or file under the scope of its `IFileProvider` instance. It is supposed to be read only(with only `CreateReadStream` method). 
+
+#### Watch changes
+
+There are 2 ways PhysicalFileProvider watching changes to the file under scope, `FileSystemWatcher` and polling. This topic is to be discuss in a separated page.
