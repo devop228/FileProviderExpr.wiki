@@ -1,6 +1,11 @@
-The primary interfaces is IFileProvider. Through IFileProvider, we can access the file system with help of IDirectoryContents and IFileInfo.
+The primary interfaces is `IFileProvider`. Through `IFileProvider`, we can access a logical file system with help of IDirectoryContents and IFileInfo.
 
-`IFileProvider` abstracts an underline storage into the logical *file system*. ASP.NET Core provides 3 implementations PhysicalFileProvider, ManifestEmbbeddedFileProvider and CompositeFileProvider. It traverse the file system with `GetDirectoryContents` and `GetFileInfo` methods. 
+`IFileProvider` abstracts an underline storage into the logical *file system*. ASP.NET Core provides 3 implementations:
+* PhysicalFileProvider
+* ManifestEmbbeddedFileProvider
+* CompositeFileProvider. 
+
+It traverse the file system with `GetDirectoryContents` and `GetFileInfo` methods. 
 
 ### PhysicalFileProvider
 
@@ -13,7 +18,7 @@ The root path must satisfy the following conditions:
 * Must be an absolute path
 * Must exist in the physical file system
 
-> Until release 2.1.1, passing a non-exist root path to the constructor throws an <br/> `ArugmentException` This is in contrast to the expected `DirectoryNotFoundException`. <br/>This is a bug that a PhysicalFileWatcher is created[<sup>src</sup>](https://github.com/aspnet/FileSystem/blob/7923b2c69fbf51e160f46d48f80f14e6742e0ab4/src/FS.Physical/PhysicalFileProvider.cs#L44) during the construction which throws<br/>a `ArgumentException` when a path doesn't exist. The bug is to be fixed in release v2.2.0[<sup>src</src>](https://github.com/aspnet/FileSystem/blob/da45fac2e6059b9cadf6b5b28313e22df9f51de1/src/FS.Physical/PhysicalFileProvider.cs#L52).
+> Until release 2.1.1, passing a non-exist root path to the constructor throws an `ArugmentException` This is in contrast to the expected `DirectoryNotFoundException`. This is a bug that a PhysicalFileWatcher is created[<sup>src</sup>](https://github.com/aspnet/FileSystem/blob/7923b2c69fbf51e160f46d48f80f14e6742e0ab4/src/FS.Physical/PhysicalFileProvider.cs#L44) during the construction which throws a `ArgumentException` when a path doesn't exist. The bug is to be fixed in release v2.2.0[<sup>src</src>](https://github.com/aspnet/FileSystem/blob/da45fac2e6059b9cadf6b5b28313e22df9f51de1/src/FS.Physical/PhysicalFileProvider.cs#L52).
 
 #### Accessing contents
 
